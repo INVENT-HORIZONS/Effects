@@ -1,0 +1,23 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio, per-user files
+.vs/
+*.user
+*.suo
+*.userosscache
+
+# Tests, logs and packages
+[Tt]est[Rr]esults/
+*.trx
+*.log
+*.nupkg
+
+# Rendered audio from tests
+*.wav
+
+# Local backup copies
+Effects_backup_*/
