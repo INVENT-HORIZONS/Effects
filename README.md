@@ -9,7 +9,8 @@ Written in C# with Windows Forms, .NET 10 and [NAudio](https://github.com/naudio
 Each effect has its own tab. Tabs only show the controls: every effect that is enabled is heard, in this order.
 
 1. **Autopan** moves the sound between the left and right speakers. Controls: rate, depth and waveform.
-2. **Echo** repeats the sound. Controls: delay time (with tap tempo), feedback, mix, tone, and centred or ping-pong repeats.
+2. **Chorus** thickens the sound with up to four slightly detuned copies. Controls: rate, depth, delay, width, mix, feedback, voices and waveform.
+3. **Echo** repeats the sound. Controls: delay time (with tap tempo), feedback, mix, tone, and centred or ping-pong repeats.
 
 ## Build and run
 

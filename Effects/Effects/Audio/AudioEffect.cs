@@ -70,7 +70,12 @@ namespace Effects.Audio
             float target = Enabled ? 1f : 0f;
             if (mix == 0f && target == 0f)
             {
+                WhileOff(buffer, offset, frames, channels);
                 return;
+            }
+            if (mix == 0f)
+            {
+                OnWake(channels);
             }
             if (mix == 1f && target == 1f)
             {
@@ -88,6 +93,16 @@ namespace Effects.Audio
                     buffer[offset + i] = dry[i] + (buffer[offset + i] - dry[i]) * mix;
                 }
             }
+        }
+
+        /// <summary>Called on the audio thread just before the effect starts again after being off.</summary>
+        protected virtual void OnWake(int channels)
+        {
+        }
+
+        /// <summary>Called for each block while the effect is off, to listen to the sound without changing it. Audio thread.</summary>
+        protected virtual void WhileOff(float[] buffer, int offset, int frames, int channels)
+        {
         }
 
         /// <summary>Processes a block fully wet, in place. Audio thread.</summary>

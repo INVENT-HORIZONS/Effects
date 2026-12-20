@@ -52,6 +52,8 @@
             tabEffects = new TabControl();
             tabAutopan = new TabPage();
             autopanPanel = new Effects.Controls.AutopanPanel();
+            tabChorus = new TabPage();
+            chorusPanel = new Effects.Controls.ChorusPanel();
             tabEcho = new TabPage();
             echoPanel = new Effects.Controls.EchoPanel();
             lblStatus = new Label();
@@ -61,6 +63,7 @@
             ((System.ComponentModel.ISupportInitialize)trkVolume).BeginInit();
             tabEffects.SuspendLayout();
             tabAutopan.SuspendLayout();
+            tabChorus.SuspendLayout();
             tabEcho.SuspendLayout();
             SuspendLayout();
             //
@@ -259,12 +262,13 @@
             // tabEffects
             //
             tabEffects.Controls.Add(tabAutopan);
+            tabEffects.Controls.Add(tabChorus);
             tabEffects.Controls.Add(tabEcho);
             tabEffects.Dock = DockStyle.Fill;
             tabEffects.Location = new Point(0, 318);
             tabEffects.Name = "tabEffects";
             tabEffects.SelectedIndex = 0;
-            tabEffects.Size = new Size(900, 410);
+            tabEffects.Size = new Size(900, 446);
             tabEffects.TabIndex = 1;
             //
             // tabAutopan
@@ -272,7 +276,7 @@
             tabAutopan.Controls.Add(autopanPanel);
             tabAutopan.Location = new Point(4, 34);
             tabAutopan.Name = "tabAutopan";
-            tabAutopan.Size = new Size(892, 372);
+            tabAutopan.Size = new Size(892, 408);
             tabAutopan.TabIndex = 0;
             tabAutopan.Text = "Autopan";
             tabAutopan.UseVisualStyleBackColor = true;
@@ -282,17 +286,36 @@
             autopanPanel.Dock = DockStyle.Fill;
             autopanPanel.Location = new Point(0, 0);
             autopanPanel.Name = "autopanPanel";
-            autopanPanel.Size = new Size(892, 372);
+            autopanPanel.Size = new Size(892, 408);
             autopanPanel.TabIndex = 0;
             autopanPanel.EffectEnabledChanged += autopanPanel_EffectEnabledChanged;
+            //
+            // tabChorus
+            //
+            tabChorus.Controls.Add(chorusPanel);
+            tabChorus.Location = new Point(4, 34);
+            tabChorus.Name = "tabChorus";
+            tabChorus.Size = new Size(892, 408);
+            tabChorus.TabIndex = 1;
+            tabChorus.Text = "Chorus";
+            tabChorus.UseVisualStyleBackColor = true;
+            //
+            // chorusPanel
+            //
+            chorusPanel.Dock = DockStyle.Fill;
+            chorusPanel.Location = new Point(0, 0);
+            chorusPanel.Name = "chorusPanel";
+            chorusPanel.Size = new Size(892, 408);
+            chorusPanel.TabIndex = 0;
+            chorusPanel.EffectEnabledChanged += chorusPanel_EffectEnabledChanged;
             //
             // tabEcho
             //
             tabEcho.Controls.Add(echoPanel);
             tabEcho.Location = new Point(4, 34);
             tabEcho.Name = "tabEcho";
-            tabEcho.Size = new Size(892, 372);
-            tabEcho.TabIndex = 1;
+            tabEcho.Size = new Size(892, 408);
+            tabEcho.TabIndex = 2;
             tabEcho.Text = "Echo";
             tabEcho.UseVisualStyleBackColor = true;
             //
@@ -301,7 +324,7 @@
             echoPanel.Dock = DockStyle.Fill;
             echoPanel.Location = new Point(0, 0);
             echoPanel.Name = "echoPanel";
-            echoPanel.Size = new Size(892, 372);
+            echoPanel.Size = new Size(892, 408);
             echoPanel.TabIndex = 0;
             echoPanel.EffectEnabledChanged += echoPanel_EffectEnabledChanged;
             //
@@ -309,7 +332,7 @@
             //
             lblStatus.AutoEllipsis = true;
             lblStatus.Dock = DockStyle.Bottom;
-            lblStatus.Location = new Point(0, 728);
+            lblStatus.Location = new Point(0, 764);
             lblStatus.Name = "lblStatus";
             lblStatus.Padding = new Padding(12, 0, 12, 0);
             lblStatus.Size = new Size(900, 32);
@@ -326,13 +349,13 @@
             //
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(900, 760);
+            ClientSize = new Size(900, 796);
             Controls.Add(tabEffects);
             Controls.Add(lblStatus);
             Controls.Add(pnlTop);
             Controls.Add(mnuMain);
             MainMenuStrip = mnuMain;
-            MinimumSize = new Size(922, 816);
+            MinimumSize = new Size(922, 852);
             Name = "frmEffects";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "PC Card Audio Effects";
@@ -343,6 +366,7 @@
             ((System.ComponentModel.ISupportInitialize)trkVolume).EndInit();
             tabEffects.ResumeLayout(false);
             tabAutopan.ResumeLayout(false);
+            tabChorus.ResumeLayout(false);
             tabEcho.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -373,6 +397,8 @@
         private TabControl tabEffects;
         private TabPage tabAutopan;
         private Effects.Controls.AutopanPanel autopanPanel;
+        private TabPage tabChorus;
+        private Effects.Controls.ChorusPanel chorusPanel;
         private TabPage tabEcho;
         private Effects.Controls.EchoPanel echoPanel;
         private Label lblStatus;

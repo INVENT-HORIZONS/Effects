@@ -13,7 +13,6 @@ namespace Effects.Audio
         private const double DelayFadeSeconds = 0.03;   // a new delay time fades in over this long, instead of jumping
         private const double TailHoldSeconds = 1.0;     // after switching off: the repeats ring on for this long...
         private const double TailFadeSeconds = 2.0;     // ...then fade to silence over this long
-        private const float Inaudible = 1e-15f;         // smaller values are set to 0, because tiny numbers are slow to compute
 
         // Written by the UI thread, one value at a time
         private volatile float delayMs = 400f;
@@ -154,10 +153,10 @@ namespace Effects.Audio
                 float echoL = ReadLine(lineL), echoR = ReadLine(lineR);
 
                 // Ping-pong: the sound enters on the left only, and each side feeds the other
-                filterL = Flush(filterL + (echoL - filterL) * tone);
-                filterR = Flush(filterR + (echoR - filterR) * tone);
-                lineL[position] = Limit(input + loop * (filterL + (filterR - filterL) * cross));
-                lineR[position] = Limit(input * (1f - cross) + loop * (filterR + (filterL - filterR) * cross));
+                filterL = AudioMath.Flush(filterL + (echoL - filterL) * tone);
+                filterR = AudioMath.Flush(filterR + (echoR - filterR) * tone);
+                lineL[position] = AudioMath.Limit(input + loop * (filterL + (filterR - filterL) * cross));
+                lineR[position] = AudioMath.Limit(input * (1f - cross) + loop * (filterR + (filterL - filterR) * cross));
                 position = position + 1 == lineL.Length ? 0 : position + 1;
 
                 float wet = wetLevel * tail;
@@ -209,14 +208,5 @@ namespace Effects.Audio
         }
 
         private int Wrap(int index) => index < 0 ? index + lineL.Length : index;
-
-        /// <summary>Leaves normal levels alone, and rounds off anything above full scale so that piled-up repeats stay below 2.</summary>
-        private static float Limit(float value)
-        {
-            float size = Math.Abs(value);
-            return size <= 1f ? Flush(value) : MathF.CopySign(1f + MathF.Tanh(size - 1f), value);
-        }
-
-        private static float Flush(float value) => Math.Abs(value) < Inaudible ? 0f : value;
     }
 }

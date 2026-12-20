@@ -26,8 +26,8 @@ namespace Effects
             settings = AudioSettings.Load(settingsPath);
 
             // The fixed processing order. Planned: reverb, phaser, flanger.
-            // Autopan makes its input mono, so it comes first: after the echo, it would undo the ping-pong.
-            chain = [autopanPanel.Effect, echoPanel.Effect];
+            // Autopan makes its input mono, so it comes first: later, it would undo the chorus's width and the echo's ping-pong.
+            chain = [autopanPanel.Effect, chorusPanel.Effect, echoPanel.Effect];
             ShowVolume();
         }
 
@@ -98,6 +98,7 @@ namespace Effects
             lblFallback.Text = $"Your saved {(inputMissing && outputMissing ? "devices are" : inputMissing ? "input is" : "output is")} not connected, so the Windows default is being used.";
             lblFallback.Visible = inputMissing || outputMissing;
             autopanPanel.SetOutputIsMono(output?.Channels == 1);
+            chorusPanel.SetOutputIsMono(output?.Channels == 1);
             echoPanel.SetOutputIsMono(output?.Channels == 1);
             btnStart.Text = live != null ? "Stop" : "Start";
             btnStart.Enabled = live != null || (input != null && output != null);
@@ -230,6 +231,11 @@ namespace Effects
         private void autopanPanel_EffectEnabledChanged(object sender, EventArgs e)
         {
             tabAutopan.Text = autopanPanel.Effect.Enabled ? "Autopan (on)" : "Autopan";
+        }
+
+        private void chorusPanel_EffectEnabledChanged(object sender, EventArgs e)
+        {
+            tabChorus.Text = chorusPanel.Effect.Enabled ? "Chorus (on)" : "Chorus";
         }
 
         private void echoPanel_EffectEnabledChanged(object sender, EventArgs e)
