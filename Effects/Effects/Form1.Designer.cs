@@ -58,6 +58,8 @@
             widthPanel = new Effects.Controls.StereoWidthPanel();
             tabPhaser = new TabPage();
             phaserPanel = new Effects.Controls.PhaserPanel();
+            tabFlanger = new TabPage();
+            flangerPanel = new Effects.Controls.FlangerPanel();
             tabEcho = new TabPage();
             echoPanel = new Effects.Controls.EchoPanel();
             lblStatus = new Label();
@@ -70,6 +72,7 @@
             tabChorus.SuspendLayout();
             tabWidth.SuspendLayout();
             tabPhaser.SuspendLayout();
+            tabFlanger.SuspendLayout();
             tabEcho.SuspendLayout();
             SuspendLayout();
             //
@@ -270,6 +273,7 @@
             tabEffects.Controls.Add(tabAutopan);
             tabEffects.Controls.Add(tabChorus);
             tabEffects.Controls.Add(tabPhaser);
+            tabEffects.Controls.Add(tabFlanger);
             tabEffects.Controls.Add(tabEcho);
             tabEffects.Controls.Add(tabWidth);
             tabEffects.Dock = DockStyle.Fill;
@@ -324,7 +328,7 @@
             tabWidth.Location = new Point(4, 34);
             tabWidth.Name = "tabWidth";
             tabWidth.Size = new Size(892, 408);
-            tabWidth.TabIndex = 4;
+            tabWidth.TabIndex = 5;
             tabWidth.Text = "Stereo Width";
             tabWidth.ToolTipText = "Plays one side slightly late (the Haas effect). Autopan and this can work against each other.";
             tabWidth.UseVisualStyleBackColor = true;
@@ -357,13 +361,32 @@
             phaserPanel.TabIndex = 0;
             phaserPanel.EffectEnabledChanged += phaserPanel_EffectEnabledChanged;
             //
+            // tabFlanger
+            //
+            tabFlanger.Controls.Add(flangerPanel);
+            tabFlanger.Location = new Point(4, 34);
+            tabFlanger.Name = "tabFlanger";
+            tabFlanger.Size = new Size(892, 408);
+            tabFlanger.TabIndex = 3;
+            tabFlanger.Text = "Flanger";
+            tabFlanger.UseVisualStyleBackColor = true;
+            //
+            // flangerPanel
+            //
+            flangerPanel.Dock = DockStyle.Fill;
+            flangerPanel.Location = new Point(0, 0);
+            flangerPanel.Name = "flangerPanel";
+            flangerPanel.Size = new Size(892, 408);
+            flangerPanel.TabIndex = 0;
+            flangerPanel.EffectEnabledChanged += flangerPanel_EffectEnabledChanged;
+            //
             // tabEcho
             //
             tabEcho.Controls.Add(echoPanel);
             tabEcho.Location = new Point(4, 34);
             tabEcho.Name = "tabEcho";
             tabEcho.Size = new Size(892, 408);
-            tabEcho.TabIndex = 3;
+            tabEcho.TabIndex = 4;
             tabEcho.Text = "Echo";
             tabEcho.UseVisualStyleBackColor = true;
             //
@@ -417,6 +440,7 @@
             tabChorus.ResumeLayout(false);
             tabWidth.ResumeLayout(false);
             tabPhaser.ResumeLayout(false);
+            tabFlanger.ResumeLayout(false);
             tabEcho.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -453,6 +477,8 @@
         private Effects.Controls.StereoWidthPanel widthPanel;
         private TabPage tabPhaser;
         private Effects.Controls.PhaserPanel phaserPanel;
+        private TabPage tabFlanger;
+        private Effects.Controls.FlangerPanel flangerPanel;
         private TabPage tabEcho;
         private Effects.Controls.EchoPanel echoPanel;
         private Label lblStatus;

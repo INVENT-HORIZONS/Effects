@@ -96,7 +96,7 @@ namespace Effects.Audio
         private double Lfo()
         {
             double sine = Math.Sin(2 * Math.PI * phase);
-            double triangle = phase < 0.25 ? 4 * phase : phase < 0.75 ? 2 - 4 * phase : 4 * phase - 4;
+            double triangle = AudioMath.Triangle(phase);
             double square = Math.Tanh(SquareSharpness * sine) * SquareScale;
             return shapeWeight[0] * sine + shapeWeight[1] * triangle + shapeWeight[2] * square;
         }

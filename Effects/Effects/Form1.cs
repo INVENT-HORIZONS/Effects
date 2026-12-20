@@ -25,11 +25,11 @@ namespace Effects
             this.settingsPath = settingsPath;
             settings = AudioSettings.Load(settingsPath);
 
-            // The fixed processing order. Planned: reverb, flanger.
+            // The fixed processing order. Planned: reverb.
             // Autopan makes its input mono, so it comes first: later, it would undo the width of the others.
             // Stereo width comes last, because mixing its two sides together afterwards sounds hollow, and both
             // autopan and echo do that to their input.
-            chain = [autopanPanel.Effect, chorusPanel.Effect, phaserPanel.Effect, echoPanel.Effect, widthPanel.Effect];
+            chain = [autopanPanel.Effect, chorusPanel.Effect, phaserPanel.Effect, flangerPanel.Effect, echoPanel.Effect, widthPanel.Effect];
             ShowVolume();
         }
 
@@ -103,6 +103,7 @@ namespace Effects
             chorusPanel.SetOutputIsMono(output?.Channels == 1);
             widthPanel.SetOutputIsMono(output?.Channels == 1);
             phaserPanel.SetOutputIsMono(output?.Channels == 1);
+            flangerPanel.SetOutputIsMono(output?.Channels == 1);
             echoPanel.SetOutputIsMono(output?.Channels == 1);
             btnStart.Text = live != null ? "Stop" : "Start";
             btnStart.Enabled = live != null || (input != null && output != null);
@@ -201,6 +202,7 @@ namespace Effects
             live = null;
             mtrInput.Reset();
             mtrOutput.Reset();
+            flangerPanel.UpdatePlot(playing: false);
             phaserPanel.UpdatePlot(playing: false);
             lblStatus.Text = status;
             FindDevices();
@@ -253,6 +255,11 @@ namespace Effects
             tabPhaser.Text = phaserPanel.Effect.Enabled ? "Phaser (on)" : "Phaser";
         }
 
+        private void flangerPanel_EffectEnabledChanged(object sender, EventArgs e)
+        {
+            tabFlanger.Text = flangerPanel.Effect.Enabled ? "Flanger (on)" : "Flanger";
+        }
+
         private void echoPanel_EffectEnabledChanged(object sender, EventArgs e)
         {
             tabEcho.Text = echoPanel.Effect.Enabled ? "Echo (on)" : "Echo";
@@ -285,6 +292,7 @@ namespace Effects
             mtrInput.SetPeaks(queue.TakeInputPeak(0), queue.TakeInputPeak(1));
             mtrOutput.SetPeaks(queue.TakeOutputPeak(0), queue.TakeOutputPeak(1));
             widthPanel.ShowMonoCheck();
+            flangerPanel.UpdatePlot(playing: true);
             phaserPanel.UpdatePlot(playing: true);
             double delay = live.EstimatedDelayMs;
             shownDelayMs = shownDelayMs == 0 ? delay : shownDelayMs + (delay - shownDelayMs) * 0.05;    // steady enough to read

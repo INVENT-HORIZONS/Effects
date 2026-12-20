@@ -242,7 +242,7 @@ namespace Effects.Audio
         {
             double p = at - Math.Floor(at);
             double sine = Math.Sin(2 * Math.PI * p);
-            double straight = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+            double straight = AudioMath.Triangle(p);
             double lfo = sine + (straight - sine) * triangle;
             double middle = (smoothLow + smoothHigh) / 2, reach = (smoothHigh - smoothLow) / 2;
             return Math.Exp(middle + reach * smoothDepth * lfo);

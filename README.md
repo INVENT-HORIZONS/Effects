@@ -11,8 +11,9 @@ Each effect has its own tab. Tabs only show the controls: every effect that is e
 1. **Autopan** moves the sound between the left and right speakers. Controls: rate, depth and waveform.
 2. **Chorus** thickens the sound with up to four slightly detuned copies. Controls: rate, depth, delay, width, mix, feedback, voices and waveform.
 3. **Phaser** sweeps a set of notches through the sound, with a live graph of its frequency response. Controls: rate, depth, sweep range, feedback, mix, stereo, 2 to 12 stages, waveform and two presets.
-4. **Echo** repeats the sound. Controls: delay time (with tap tempo), feedback, mix, tone, and centred or ping-pong repeats.
-5. **Stereo Width** plays one side a few milliseconds late (the Haas effect). Controls: delay, delayed side and its level, with a check of what would be lost in mono.
+4. **Flanger** mixes the sound with a copy a few milliseconds late and sweeps the gap, for a jet-plane whoosh, with a live graph. Controls: rate, depth, delay, mix, feedback, stereo, through-zero mode, vintage tone, waveform and three presets.
+5. **Echo** repeats the sound. Controls: delay time (with tap tempo), feedback, mix, tone, and centred or ping-pong repeats.
+6. **Stereo Width** plays one side a few milliseconds late (the Haas effect). Controls: delay, delayed side and its level, with a check of what would be lost in mono.
 
 ## Build and run
 

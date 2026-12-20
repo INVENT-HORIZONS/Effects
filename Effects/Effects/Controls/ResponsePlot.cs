@@ -1,4 +1,5 @@
-﻿// Frequency response graph: level in dB against frequency on a logarithmic scale, with one curve for each side.
+﻿// Frequency response graph: level in dB against frequency, with one curve for each side. The frequency scale is
+// logarithmic unless UseLinearScale is called.
 using System.ComponentModel;
 using System.Drawing.Drawing2D;
 
@@ -8,11 +9,11 @@ namespace Effects.Controls
     {
         private const double LowHz = 20, HighHz = 20000;
         private const float TopDb = 20, BottomDb = -40;
-        private const int PixelsPerPoint = 2;
 
         private static readonly Color LeftColor = Color.DeepSkyBlue, RightColor = Color.Orange, GridColor = Color.FromArgb(70, 70, 70);
 
         private Func<double, double>? left, right;
+        private double linearMaxHz;         // 0 for the logarithmic scale
 
         public ResponsePlot()
         {
@@ -36,6 +37,13 @@ namespace Effects.Controls
         {
             this.left = left;
             this.right = right;
+            Invalidate();
+        }
+
+        /// <summary>Shows 0 to maxHz evenly spaced, with a grid line at every kHz.</summary>
+        public void UseLinearScale(double maxHz)
+        {
+            linearMaxHz = maxHz;
             Invalidate();
         }
 
@@ -69,7 +77,10 @@ namespace Effects.Controls
                 g.DrawLine(pen, 0, Y(db), Width, Y(db));
                 TextRenderer.DrawText(g, db + " dB", Font, new Point(0, (int)Y(db)), Color.Gray);
             }
-            foreach ((int hz, string name) in new[] { (100, "100 Hz"), (1000, "1 kHz"), (10000, "10 kHz") })
+            (int Hz, string Name)[] marks = linearMaxHz > 0
+                ? [.. Enumerable.Range(1, (int)Math.Ceiling(linearMaxHz / 1000) - 1).Select(k => (k * 1000, k + " kHz"))]
+                : [(100, "100 Hz"), (1000, "1 kHz"), (10000, "10 kHz")];
+            foreach ((int hz, string name) in marks)
             {
                 float x = X(hz);
                 g.DrawLine(pen, x, 0, x, Height);
@@ -80,12 +91,11 @@ namespace Effects.Controls
 
         private void DrawCurve(Graphics g, Func<double, double> curve, Color color)
         {
-            var points = new PointF[Width / PixelsPerPoint + 1];
+            var points = new PointF[Width + 1];
             for (int i = 0; i < points.Length; i++)
             {
-                float x = i * PixelsPerPoint;
-                double hz = LowHz * Math.Pow(HighHz / LowHz, x / Width);
-                points[i] = new PointF(x, Y((float)Math.Clamp(curve(hz), BottomDb - 5, TopDb + 5)));
+                double hz = linearMaxHz > 0 ? linearMaxHz * i / Width : LowHz * Math.Pow(HighHz / LowHz, (double)i / Width);
+                points[i] = new PointF(i, Y((float)Math.Clamp(curve(hz), BottomDb - 5, TopDb + 5)));
             }
             if (points.Length > 1)
             {
@@ -94,7 +104,7 @@ namespace Effects.Controls
             }
         }
 
-        private float X(double hz) => (float)(Width * Math.Log(hz / LowHz) / Math.Log(HighHz / LowHz));
+        private float X(double hz) => (float)(Width * (linearMaxHz > 0 ? hz / linearMaxHz : Math.Log(hz / LowHz) / Math.Log(HighHz / LowHz)));
 
         private float Y(float db) => Height * (TopDb - db) / (TopDb - BottomDb);
     }

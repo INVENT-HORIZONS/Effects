@@ -236,8 +236,7 @@ namespace Effects.Audio
                 {
                     return (float)Math.Sin(2 * Math.PI * at);
                 }
-                double p = at - Math.Floor(at);
-                return (float)(p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4);
+                return (float)AudioMath.Triangle(at);
             }
 
             /// <summary>Reads a delay that falls between samples, using a smooth (cubic Hermite) curve through the four nearest.</summary>
