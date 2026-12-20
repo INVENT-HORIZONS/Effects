@@ -11,6 +11,7 @@ Each effect has its own tab. Tabs only show the controls: every effect that is e
 1. **Autopan** moves the sound between the left and right speakers. Controls: rate, depth and waveform.
 2. **Chorus** thickens the sound with up to four slightly detuned copies. Controls: rate, depth, delay, width, mix, feedback, voices and waveform.
 3. **Echo** repeats the sound. Controls: delay time (with tap tempo), feedback, mix, tone, and centred or ping-pong repeats.
+4. **Stereo Width** plays one side a few milliseconds late (the Haas effect). Controls: delay, delayed side and its level, with a check of what would be lost in mono.
 
 ## Build and run
 

@@ -54,6 +54,8 @@
             autopanPanel = new Effects.Controls.AutopanPanel();
             tabChorus = new TabPage();
             chorusPanel = new Effects.Controls.ChorusPanel();
+            tabWidth = new TabPage();
+            widthPanel = new Effects.Controls.StereoWidthPanel();
             tabEcho = new TabPage();
             echoPanel = new Effects.Controls.EchoPanel();
             lblStatus = new Label();
@@ -64,6 +66,7 @@
             tabEffects.SuspendLayout();
             tabAutopan.SuspendLayout();
             tabChorus.SuspendLayout();
+            tabWidth.SuspendLayout();
             tabEcho.SuspendLayout();
             SuspendLayout();
             //
@@ -264,10 +267,12 @@
             tabEffects.Controls.Add(tabAutopan);
             tabEffects.Controls.Add(tabChorus);
             tabEffects.Controls.Add(tabEcho);
+            tabEffects.Controls.Add(tabWidth);
             tabEffects.Dock = DockStyle.Fill;
             tabEffects.Location = new Point(0, 318);
             tabEffects.Name = "tabEffects";
             tabEffects.SelectedIndex = 0;
+            tabEffects.ShowToolTips = true;
             tabEffects.Size = new Size(900, 446);
             tabEffects.TabIndex = 1;
             //
@@ -308,6 +313,26 @@
             chorusPanel.Size = new Size(892, 408);
             chorusPanel.TabIndex = 0;
             chorusPanel.EffectEnabledChanged += chorusPanel_EffectEnabledChanged;
+            //
+            // tabWidth
+            //
+            tabWidth.Controls.Add(widthPanel);
+            tabWidth.Location = new Point(4, 34);
+            tabWidth.Name = "tabWidth";
+            tabWidth.Size = new Size(892, 408);
+            tabWidth.TabIndex = 3;
+            tabWidth.Text = "Stereo Width";
+            tabWidth.ToolTipText = "Plays one side slightly late (the Haas effect). Autopan and this can work against each other.";
+            tabWidth.UseVisualStyleBackColor = true;
+            //
+            // widthPanel
+            //
+            widthPanel.Dock = DockStyle.Fill;
+            widthPanel.Location = new Point(0, 0);
+            widthPanel.Name = "widthPanel";
+            widthPanel.Size = new Size(892, 408);
+            widthPanel.TabIndex = 0;
+            widthPanel.EffectEnabledChanged += widthPanel_EffectEnabledChanged;
             //
             // tabEcho
             //
@@ -367,6 +392,7 @@
             tabEffects.ResumeLayout(false);
             tabAutopan.ResumeLayout(false);
             tabChorus.ResumeLayout(false);
+            tabWidth.ResumeLayout(false);
             tabEcho.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -399,6 +425,8 @@
         private Effects.Controls.AutopanPanel autopanPanel;
         private TabPage tabChorus;
         private Effects.Controls.ChorusPanel chorusPanel;
+        private TabPage tabWidth;
+        private Effects.Controls.StereoWidthPanel widthPanel;
         private TabPage tabEcho;
         private Effects.Controls.EchoPanel echoPanel;
         private Label lblStatus;
