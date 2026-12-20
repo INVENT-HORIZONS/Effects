@@ -25,11 +25,11 @@ namespace Effects
             this.settingsPath = settingsPath;
             settings = AudioSettings.Load(settingsPath);
 
-            // The fixed processing order. Planned: reverb.
+            // The fixed processing order.
             // Autopan makes its input mono, so it comes first: later, it would undo the width of the others.
             // Stereo width comes last, because mixing its two sides together afterwards sounds hollow, and both
             // autopan and echo do that to their input.
-            chain = [autopanPanel.Effect, chorusPanel.Effect, phaserPanel.Effect, flangerPanel.Effect, echoPanel.Effect, widthPanel.Effect];
+            chain = [autopanPanel.Effect, chorusPanel.Effect, phaserPanel.Effect, flangerPanel.Effect, echoPanel.Effect, reverbPanel.Effect, widthPanel.Effect];
             ShowVolume();
         }
 
@@ -105,6 +105,7 @@ namespace Effects
             phaserPanel.SetOutputIsMono(output?.Channels == 1);
             flangerPanel.SetOutputIsMono(output?.Channels == 1);
             echoPanel.SetOutputIsMono(output?.Channels == 1);
+            reverbPanel.SetOutputIsMono(output?.Channels == 1);
             btnStart.Text = live != null ? "Stop" : "Start";
             btnStart.Enabled = live != null || (input != null && output != null);
         }
@@ -263,6 +264,11 @@ namespace Effects
         private void echoPanel_EffectEnabledChanged(object sender, EventArgs e)
         {
             tabEcho.Text = echoPanel.Effect.Enabled ? "Echo (on)" : "Echo";
+        }
+
+        private void reverbPanel_EffectEnabledChanged(object sender, EventArgs e)
+        {
+            tabReverb.Text = reverbPanel.Effect.Enabled ? "Reverb (on)" : "Reverb";
         }
 
         private void trkVolume_ValueChanged(object sender, EventArgs e)

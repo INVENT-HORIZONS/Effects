@@ -13,7 +13,8 @@ Each effect has its own tab. Tabs only show the controls: every effect that is e
 3. **Phaser** sweeps a set of notches through the sound, with a live graph of its frequency response. Controls: rate, depth, sweep range, feedback, mix, stereo, 2 to 12 stages, waveform and two presets.
 4. **Flanger** mixes the sound with a copy a few milliseconds late and sweeps the gap, for a jet-plane whoosh, with a live graph. Controls: rate, depth, delay, mix, feedback, stereo, through-zero mode, vintage tone, waveform and three presets.
 5. **Echo** repeats the sound. Controls: delay time (with tap tempo), feedback, mix, tone, and centred or ping-pong repeats.
-6. **Stereo Width** plays one side a few milliseconds late (the Haas effect). Controls: delay, delayed side and its level, with a check of what would be lost in mono.
+6. **Reverb** places the sound in a room, using a feedback delay network. Controls: pre-delay, decay, size, damping, diffusion, early reflections, low and high cut, modulation, width, mix, freeze and four presets.
+7. **Stereo Width** plays one side a few milliseconds late (the Haas effect). Controls: delay, delayed side and its level, with a check of what would be lost in mono.
 
 ## Build and run
 

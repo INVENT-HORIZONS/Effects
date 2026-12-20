@@ -54,6 +54,8 @@
             autopanPanel = new Effects.Controls.AutopanPanel();
             tabChorus = new TabPage();
             chorusPanel = new Effects.Controls.ChorusPanel();
+            tabReverb = new TabPage();
+            reverbPanel = new Effects.Controls.ReverbPanel();
             tabWidth = new TabPage();
             widthPanel = new Effects.Controls.StereoWidthPanel();
             tabPhaser = new TabPage();
@@ -70,6 +72,7 @@
             tabEffects.SuspendLayout();
             tabAutopan.SuspendLayout();
             tabChorus.SuspendLayout();
+            tabReverb.SuspendLayout();
             tabWidth.SuspendLayout();
             tabPhaser.SuspendLayout();
             tabFlanger.SuspendLayout();
@@ -275,6 +278,7 @@
             tabEffects.Controls.Add(tabPhaser);
             tabEffects.Controls.Add(tabFlanger);
             tabEffects.Controls.Add(tabEcho);
+            tabEffects.Controls.Add(tabReverb);
             tabEffects.Controls.Add(tabWidth);
             tabEffects.Dock = DockStyle.Fill;
             tabEffects.Location = new Point(0, 318);
@@ -322,13 +326,32 @@
             chorusPanel.TabIndex = 0;
             chorusPanel.EffectEnabledChanged += chorusPanel_EffectEnabledChanged;
             //
+            // tabReverb
+            //
+            tabReverb.Controls.Add(reverbPanel);
+            tabReverb.Location = new Point(4, 34);
+            tabReverb.Name = "tabReverb";
+            tabReverb.Size = new Size(892, 408);
+            tabReverb.TabIndex = 5;
+            tabReverb.Text = "Reverb";
+            tabReverb.UseVisualStyleBackColor = true;
+            //
+            // reverbPanel
+            //
+            reverbPanel.Dock = DockStyle.Fill;
+            reverbPanel.Location = new Point(0, 0);
+            reverbPanel.Name = "reverbPanel";
+            reverbPanel.Size = new Size(892, 408);
+            reverbPanel.TabIndex = 0;
+            reverbPanel.EffectEnabledChanged += reverbPanel_EffectEnabledChanged;
+            //
             // tabWidth
             //
             tabWidth.Controls.Add(widthPanel);
             tabWidth.Location = new Point(4, 34);
             tabWidth.Name = "tabWidth";
             tabWidth.Size = new Size(892, 408);
-            tabWidth.TabIndex = 5;
+            tabWidth.TabIndex = 6;
             tabWidth.Text = "Stereo Width";
             tabWidth.ToolTipText = "Plays one side slightly late (the Haas effect). Autopan and this can work against each other.";
             tabWidth.UseVisualStyleBackColor = true;
@@ -438,6 +461,7 @@
             tabEffects.ResumeLayout(false);
             tabAutopan.ResumeLayout(false);
             tabChorus.ResumeLayout(false);
+            tabReverb.ResumeLayout(false);
             tabWidth.ResumeLayout(false);
             tabPhaser.ResumeLayout(false);
             tabFlanger.ResumeLayout(false);
@@ -473,6 +497,8 @@
         private Effects.Controls.AutopanPanel autopanPanel;
         private TabPage tabChorus;
         private Effects.Controls.ChorusPanel chorusPanel;
+        private TabPage tabReverb;
+        private Effects.Controls.ReverbPanel reverbPanel;
         private TabPage tabWidth;
         private Effects.Controls.StereoWidthPanel widthPanel;
         private TabPage tabPhaser;
