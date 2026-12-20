@@ -25,11 +25,11 @@ namespace Effects
             this.settingsPath = settingsPath;
             settings = AudioSettings.Load(settingsPath);
 
-            // The fixed processing order. Planned: reverb, phaser, flanger.
+            // The fixed processing order. Planned: reverb, flanger.
             // Autopan makes its input mono, so it comes first: later, it would undo the width of the others.
             // Stereo width comes last, because mixing its two sides together afterwards sounds hollow, and both
             // autopan and echo do that to their input.
-            chain = [autopanPanel.Effect, chorusPanel.Effect, echoPanel.Effect, widthPanel.Effect];
+            chain = [autopanPanel.Effect, chorusPanel.Effect, phaserPanel.Effect, echoPanel.Effect, widthPanel.Effect];
             ShowVolume();
         }
 
@@ -102,6 +102,7 @@ namespace Effects
             autopanPanel.SetOutputIsMono(output?.Channels == 1);
             chorusPanel.SetOutputIsMono(output?.Channels == 1);
             widthPanel.SetOutputIsMono(output?.Channels == 1);
+            phaserPanel.SetOutputIsMono(output?.Channels == 1);
             echoPanel.SetOutputIsMono(output?.Channels == 1);
             btnStart.Text = live != null ? "Stop" : "Start";
             btnStart.Enabled = live != null || (input != null && output != null);
@@ -200,6 +201,7 @@ namespace Effects
             live = null;
             mtrInput.Reset();
             mtrOutput.Reset();
+            phaserPanel.UpdatePlot(playing: false);
             lblStatus.Text = status;
             FindDevices();
         }
@@ -246,6 +248,11 @@ namespace Effects
             tabWidth.Text = widthPanel.Effect.Enabled ? "Stereo Width (on)" : "Stereo Width";
         }
 
+        private void phaserPanel_EffectEnabledChanged(object sender, EventArgs e)
+        {
+            tabPhaser.Text = phaserPanel.Effect.Enabled ? "Phaser (on)" : "Phaser";
+        }
+
         private void echoPanel_EffectEnabledChanged(object sender, EventArgs e)
         {
             tabEcho.Text = echoPanel.Effect.Enabled ? "Echo (on)" : "Echo";
@@ -278,6 +285,7 @@ namespace Effects
             mtrInput.SetPeaks(queue.TakeInputPeak(0), queue.TakeInputPeak(1));
             mtrOutput.SetPeaks(queue.TakeOutputPeak(0), queue.TakeOutputPeak(1));
             widthPanel.ShowMonoCheck();
+            phaserPanel.UpdatePlot(playing: true);
             double delay = live.EstimatedDelayMs;
             shownDelayMs = shownDelayMs == 0 ? delay : shownDelayMs + (delay - shownDelayMs) * 0.05;    // steady enough to read
             lblStatus.Text = $"Running at {queue.WaveFormat.SampleRate:N0} Hz     Estimated delay: {shownDelayMs:0} ms plus hardware     Dropouts: {queue.Underruns + queue.Overruns}";
